@@ -1,0 +1,5 @@
+PERSONAL_DATA.py
+.idea
+.env
+__pycache__/
+.venv/
