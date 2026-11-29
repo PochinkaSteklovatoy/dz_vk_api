@@ -1,5 +1,3 @@
 PERSONAL_DATA.py
-.idea
-.env
-__pycache__/
-.venv/
+.idea/
+vk_bot/__pycache__/

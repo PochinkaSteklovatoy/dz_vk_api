@@ -14,14 +14,16 @@ for event in longpoll.listen():
     if event.type == VkBotEventType.MESSAGE_NEW:
         print("Новое сообщение!")
         message = event.obj.message
+        if message.get('out', 0) != 0:
+            continue
         user_id = message['from_id']
         peer_id = message['peer_id']
         text = message['text']
+        print(peer_id, text, sep='\n')
         if text == '':
             response_text = 'Текст сообщения пуст, сегодня без эхо'
         else:
             response_text = "Эхо: " + text
-        print(peer_id, response_text)
         vk.messages.send(
             peer_id=peer_id,
             message=response_text,
